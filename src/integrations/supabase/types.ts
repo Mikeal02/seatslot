@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.1"
   }
   public: {
     Tables: {
@@ -22,6 +22,7 @@ export type Database = {
           seat_id: string
           showtime_id: string
         }
+        ComputedFields: never
         Insert: {
           booking_id: string
           created_at?: string
@@ -70,6 +71,7 @@ export type Database = {
           total_amount: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           booking_status?: string
           created_at?: string
@@ -109,6 +111,7 @@ export type Database = {
           name: string
           price: number
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -140,6 +143,7 @@ export type Database = {
           price: number
           quantity: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -182,6 +186,7 @@ export type Database = {
           total_amount: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           booking_id: string
           created_at?: string
@@ -218,6 +223,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -263,6 +269,7 @@ export type Database = {
           trailer_key: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           backdrop_url?: string | null
           budget?: number | null
@@ -323,6 +330,7 @@ export type Database = {
           transaction_type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           booking_id?: string | null
           created_at?: string
@@ -361,6 +369,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -391,6 +400,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -428,6 +438,7 @@ export type Database = {
           theatre_id: string
           total_rows: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -463,6 +474,7 @@ export type Database = {
           showtime_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           expires_at?: string
           id?: string
@@ -506,6 +518,7 @@ export type Database = {
           seat_number: number
           seat_type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -543,6 +556,7 @@ export type Database = {
           show_date: string
           show_time: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -584,6 +598,7 @@ export type Database = {
           location: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           city: string
           created_at?: string
@@ -607,6 +622,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -628,6 +644,7 @@ export type Database = {
           movie_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -677,7 +694,10 @@ export type Database = {
         Args: { p_movie_id: string }
         Returns: undefined
       }
-      generate_showtimes_for_movies: { Args: never; Returns: undefined }
+      generate_showtimes_for_movies: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       get_movie_reviews: {
         Args: { p_movie_id: string }
         Returns: {
