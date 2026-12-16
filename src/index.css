@@ -6,10 +6,13 @@
 
 /* CineBook — Luxury Cinematic Theme */
 html,
-body {
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
   scroll-behavior: smooth;
-  max-width: 100vw;
-  /* overflow-x: hidden; */
+  overflow-x: clip
 }
 @layer base {
   :root {
