@@ -1,3 +1,4 @@
+import { InteractivePoster } from "@/components/movies/InteractivePoster";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Image, Play, X } from "lucide-react";
@@ -99,14 +100,8 @@ export function MediaGallery({
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.05 }}
-                onClick={() => setLightboxImg(url)}
               >
-                <img
-                  src={url}
-                  alt={`Poster ${i + 1}`}
-                  loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
+                <InteractivePoster src={url} alt={`Poster ${i + 1}`} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
               </motion.div>
             ))}
           </motion.div>

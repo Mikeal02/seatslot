@@ -1,3 +1,5 @@
+import { InteractivePoster } from "@/components/movies/InteractivePoster";
+import { tmdbImageUrl } from "@/lib/tmdbImage";
 import { useEffect, useMemo, useState, useCallback } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -339,18 +341,14 @@ export default function Booking() {
         >
           <div className="absolute inset-0">
             <img
-              src={movie.backdrop_url || movie.poster_url || "/placeholder.svg"}
+              src={tmdbImageUrl(movie.backdrop_url || movie.poster_url || "/placeholder.svg", "backdrop")}
               alt=""
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-card via-card/90 to-card/70" />
           </div>
           <div className="relative flex items-center gap-4 p-4 sm:p-5">
-            <img
-              src={movie.poster_url || "/placeholder.svg"}
-              alt={movie.title}
-              className="w-16 h-24 rounded-lg object-cover shadow-lg border border-border/20 hidden sm:block"
-            />
+            <InteractivePoster src={movie.poster_url || "/placeholder.svg"} alt={movie.title} className="w-16 h-24 rounded-lg object-cover shadow-lg border border-border/20 hidden sm:block" />
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 mb-1">
                 <BackButton
@@ -548,11 +546,7 @@ export default function Booking() {
                   <div className="space-y-4 relative">
                     <div className="p-4 rounded-xl bg-muted/20 border border-border/20 hover:border-border/30 transition-colors">
                       <div className="flex items-center gap-3 mb-3">
-                        <img
-                          src={movie.poster_url || "/placeholder.svg"}
-                          alt=""
-                          className="w-12 h-18 rounded-lg object-cover shadow-md"
-                        />
+                        <InteractivePoster src={movie.poster_url || "/placeholder.svg"} alt="" className="w-12 h-18 rounded-lg object-cover shadow-md" />
                         <div>
                           <h3 className="font-bold text-sm">{movie.title}</h3>
                           <p className="text-xs text-muted-foreground">

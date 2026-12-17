@@ -1,4 +1,5 @@
-import { useRef, useState } from "react";
+import { InteractivePoster } from "@/components/movies/InteractivePoster";
+import { useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import {
@@ -14,7 +15,6 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Movie } from "@/types/database";
-import { prefetchMovie } from "@/lib/prefetchMovie";
 
 interface MovieCardProps {
   movie: Movie & { budget?: number; revenue?: number };
@@ -51,7 +51,6 @@ export function MovieCard({ movie, index = 0 }: MovieCardProps) {
   const nowShowing = isNowShowing(movie.release_date);
   const newRelease = isNewRelease(movie.release_date);
   const cardRef = useRef<HTMLDivElement>(null);
-  const [isHovered, setIsHovered] = useState(false);
 
   // 3D tilt
   const mouseX = useMotionValue(0);
@@ -82,12 +81,6 @@ export function MovieCard({ movie, index = 0 }: MovieCardProps) {
   const handleMouseLeave = () => {
     mouseX.set(0);
     mouseY.set(0);
-    setIsHovered(false);
-  };
-
-  const handleMouseEnter = () => {
-    setIsHovered(true);
-    prefetchMovie(String(movie.id), movie.poster_url, movie.backdrop_url);
   };
 
   const extMovie = movie as any;
@@ -110,7 +103,6 @@ export function MovieCard({ movie, index = 0 }: MovieCardProps) {
         transformStyle: "preserve-3d",
       }}
       onMouseMove={handleMouseMove}
-      onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       onClick={() => navigate(`/movie/${movie.id}`)}
       role="button"
@@ -125,12 +117,7 @@ export function MovieCard({ movie, index = 0 }: MovieCardProps) {
           className="relative w-full overflow-hidden"
           style={{ paddingBottom: "150%" }}
         >
-          <img
-            src={movie.poster_url || "/placeholder.svg"}
-            alt={`${movie.title} movie poster`}
-            loading="lazy"
-            className="absolute inset-0 w-full h-full object-cover brightness-105 contrast-105 transition-transform duration-700 ease-out group-hover:scale-110"
-          />
+          <InteractivePoster src={movie.poster_url || "/placeholder.svg"} alt={`${movie.title} movie poster`} loading="lazy" className="absolute inset-0 w-full h-full object-cover brightness-105 contrast-105 transition-transform duration-700 ease-out group-hover:scale-110" />
 
           {/* Holographic glare on hover
           {isHovered && (

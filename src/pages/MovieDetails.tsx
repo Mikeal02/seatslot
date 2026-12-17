@@ -1,3 +1,5 @@
+import { InteractivePoster } from "@/components/movies/InteractivePoster";
+import { tmdbImageUrl } from "@/lib/tmdbImage";
 import { useEffect, useState, useCallback, useRef } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import {
@@ -537,9 +539,11 @@ export default function MovieDetails() {
             style={{ y: heroY, scale: heroScale, opacity: heroOpacity }}
           >
             <img
-              src={movie.backdrop_url || movie.poster_url || "/placeholder.svg"}
+              src={tmdbImageUrl(movie.backdrop_url || movie.poster_url || "/placeholder.svg", "backdrop")}
               alt={`${movie.title} backdrop`}
               loading="eager"
+              fetchPriority="high"
+              decoding="async"
               className="w-full h-full object-cover"
             />
             {/* Multi-layer gradients */}
@@ -559,12 +563,7 @@ export default function MovieDetails() {
                 transition={{ delay: 0.3, duration: 0.7 }}
                 style={{ perspective: 800 }}
               >
-                <img
-                  src={movie.poster_url || "/placeholder.svg"}
-                  alt={`${movie.title} poster`}
-                  loading="eager"
-                  className="w-36 md:w-52 rounded-xl shadow-2xl border-2 border-border/10"
-                />
+                <InteractivePoster src={movie.poster_url || "/placeholder.svg"} alt={`${movie.title} poster`} loading="eager" className="w-36 md:w-52 rounded-xl shadow-2xl border-2 border-border/10" />
                 {/* Poster reflection */}
                 <div className="absolute -bottom-3 left-2 right-2 h-8 rounded-b-xl bg-gradient-to-b from-foreground/5 to-transparent blur-sm" />
               </motion.div>
@@ -1205,11 +1204,7 @@ export default function MovieDetails() {
 
                     {/* Movie mini info */}
                     <div className="flex items-center gap-3 p-3 rounded-xl bg-muted/50">
-                      <img
-                        src={movie.poster_url || "/placeholder.svg"}
-                        alt=""
-                        className="w-12 h-16 rounded-lg object-cover"
-                      />
+                      <InteractivePoster src={movie.poster_url || "/placeholder.svg"} alt="" className="w-12 h-16 rounded-lg object-cover" />
                       <div className="min-w-0 flex-1">
                         <p className="font-semibold text-sm line-clamp-1">
                           {movie.title}

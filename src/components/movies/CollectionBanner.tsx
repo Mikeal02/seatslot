@@ -1,3 +1,5 @@
+import { InteractivePoster } from "@/components/movies/InteractivePoster";
+import { tmdbImageUrl } from "@/lib/tmdbImage";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
@@ -74,8 +76,11 @@ export function CollectionBanner({ collection }: CollectionBannerProps) {
                 transition={{ delay: 0.1 + i * 0.08, duration: 0.6 }}
               >
                 <img
-                  src={m.backdrop_url || m.poster_url || "/placeholder.svg"}
+                  src={tmdbImageUrl(m.backdrop_url || m.poster_url || "/placeholder.svg", "poster")}
                   alt={m.title}
+                  loading="lazy"
+                  decoding="async"
+                  sizes={`${100 / Math.max(movies.length, 1)}vw`}
                   className="w-full h-full object-cover"
                 />
                 {/* Divider line between images */}
@@ -93,12 +98,13 @@ export function CollectionBanner({ collection }: CollectionBannerProps) {
           </div>
         ) : (
           <img
-            src={
+            src={tmdbImageUrl(
               collection.backdrop_url ||
               collection.poster_url ||
-              "/placeholder.svg"
-            }
+              "/placeholder.svg", "backdrop")}
             alt={collection.name}
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover"
           />
         )}
@@ -156,11 +162,7 @@ export function CollectionBanner({ collection }: CollectionBannerProps) {
                 transition={{ delay: 0.7 + i * 0.06 }}
               >
                 <div className="relative aspect-[2/3] rounded-lg overflow-hidden border border-border/20 group-hover/poster:border-primary/40 transition-colors">
-                  <img
-                    src={m.poster_url || "/placeholder.svg"}
-                    alt={m.title}
-                    className="w-full h-full object-cover"
-                  />
+                  <InteractivePoster src={m.poster_url || "/placeholder.svg"} alt={m.title} className="w-full h-full object-cover" />
                   {m.rating > 0 && (
                     <div className="absolute bottom-0.5 right-0.5 flex items-center gap-0.5 bg-card/90 backdrop-blur px-1 py-0.5 rounded text-[8px] font-bold">
                       <Star className="h-2 w-2 fill-accent text-accent" />

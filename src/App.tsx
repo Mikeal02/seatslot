@@ -15,6 +15,7 @@ import { AuroraBackground } from "@/components/effects/AuroraBackground";
 import { ScrollProgressBeam } from "@/components/effects/ScrollProgressBeam";
 import { ScrollManager } from "@/components/nav/ScrollManager";
 import { RouteFocusManager } from "@/components/nav/RouteFocusManager";
+import { PosterViewerProvider } from "@/components/movies/InteractivePoster";
 
 // Lazy load routes for better performance
 const Index = lazy(() => import("./pages/Index"));
@@ -102,6 +103,7 @@ const App = () => {
   return (
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
+        <PosterViewerProvider>
         <AuthProvider>
           <TooltipProvider>
             <Toaster />
@@ -118,6 +120,7 @@ const App = () => {
             </BrowserRouter>
           </TooltipProvider>
         </AuthProvider>
+        </PosterViewerProvider>
       </QueryClientProvider>
     </ErrorBoundary>
   );

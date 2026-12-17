@@ -1,3 +1,5 @@
+import { InteractivePoster } from "@/components/movies/InteractivePoster";
+import { tmdbImageUrl } from "@/lib/tmdbImage";
 import { useEffect, useState, useRef } from "react";
 import { useParams, Link } from "react-router-dom";
 import {
@@ -186,12 +188,7 @@ function FilmCard({
       whileHover={{ y: -2 }}
     >
       <div className="relative aspect-[2/3] overflow-hidden">
-        <img
-          src={film.poster_url || "/placeholder.svg"}
-          alt={film.title}
-          loading="lazy"
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-        />
+        <InteractivePoster src={film.poster_url || "/placeholder.svg"} alt={film.title} loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
         <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent opacity-70" />
         {film.rating > 0 && (
           <div className="absolute top-2 right-2 flex items-center gap-1 bg-card/90 backdrop-blur-xl px-2 py-0.5 rounded-full text-[10px] font-bold border border-border/20">
@@ -390,7 +387,7 @@ export default function PersonDetails() {
               style={{ y: heroY, scale: heroScale, opacity: heroOpacity }}
             >
               <img
-                src={knownFor[0].backdrop_url}
+                src={tmdbImageUrl(knownFor[0].backdrop_url, "backdrop")}
                 alt=""
                 className="w-full h-full object-cover"
               />
@@ -780,12 +777,7 @@ export default function PersonDetails() {
                       transition={{ delay: i * 0.04 }}
                     >
                       <div className="relative aspect-[2/3] overflow-hidden">
-                        <img
-                          src={show.poster_url || "/placeholder.svg"}
-                          alt={show.name}
-                          loading="lazy"
-                          className="w-full h-full object-cover"
-                        />
+                        <InteractivePoster src={show.poster_url || "/placeholder.svg"} alt={show.name} loading="lazy" className="w-full h-full object-cover" />
                         {show.rating > 0 && (
                           <div className="absolute top-2 right-2 flex items-center gap-1 bg-card/90 backdrop-blur px-2 py-0.5 rounded-full text-[10px] font-bold">
                             <Star className="h-2.5 w-2.5 fill-accent text-accent" />

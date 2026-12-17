@@ -1,3 +1,5 @@
+import { InteractivePoster } from "@/components/movies/InteractivePoster";
+import { tmdbImageUrl } from "@/lib/tmdbImage";
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -197,9 +199,7 @@ export default function BookingConfirmation() {
               {/* Ticket Header with movie backdrop */}
               <div className="relative h-40 sm:h-48 overflow-hidden">
                 <img
-                  src={
-                    movie.backdrop_url || movie.poster_url || "/placeholder.svg"
-                  }
+                  src={tmdbImageUrl(movie.backdrop_url || movie.poster_url || "/placeholder.svg", "backdrop")}
                   alt=""
                   className="w-full h-full object-cover"
                 />
@@ -208,11 +208,7 @@ export default function BookingConfirmation() {
 
                 <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6">
                   <div className="flex items-end gap-4">
-                    <img
-                      src={movie.poster_url || "/placeholder.svg"}
-                      alt={movie.title}
-                      className="w-16 h-24 rounded-xl shadow-2xl object-cover border border-border/20 hidden sm:block"
-                    />
+                    <InteractivePoster src={movie.poster_url || "/placeholder.svg"} alt={movie.title} className="w-16 h-24 rounded-xl shadow-2xl object-cover border border-border/20 hidden sm:block" />
                     <div>
                       <h2 className="text-xl sm:text-2xl font-black tracking-tight">
                         {movie.title}

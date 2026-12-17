@@ -4,6 +4,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { TrendingUp, Star, Clock, Ticket, Zap } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Movie } from "@/types/database";
+import { tmdbImageUrl } from "@/lib/tmdbImage";
 
 interface TrendingCarouselProps {
   movies: Movie[];
@@ -144,7 +145,7 @@ function TrendingCard({ movie, index }: { movie: Movie; index: number }) {
         {/* Poster */}
         <div className="relative aspect-[16/10] overflow-hidden">
           <img
-            src={movie.backdrop_url || movie.poster_url || "/placeholder.svg"}
+            src={tmdbImageUrl(movie.backdrop_url || movie.poster_url || "/placeholder.svg", "backdrop")}
             alt={movie.title}
             loading="lazy"
             className="w-full h-full object-cover brightness-105 contrast-105 transition-transform duration-700 ease-out group-hover:scale-110"

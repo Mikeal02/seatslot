@@ -1,3 +1,4 @@
+import { InteractivePoster } from "@/components/movies/InteractivePoster";
 import { useState, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -13,6 +14,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Movie } from "@/types/database";
+import { tmdbImageUrl } from "@/lib/tmdbImage";
 
 interface HeroSectionProps {
   movie: Movie;
@@ -42,22 +44,6 @@ export function HeroSection({
     }, autoRotateInterval);
     return () => clearInterval(timer);
   }, [heroMovies.length, autoRotateInterval, isPaused]);
-
-  // Preload all hero backdrops + posters once so transitions are instant
-  useEffect(() => {
-    heroMovies.forEach((m) => {
-      if (m.backdrop_url) {
-        const i = new Image();
-        i.decoding = "async";
-        i.src = m.backdrop_url;
-      }
-      if (m.poster_url) {
-        const i = new Image();
-        i.decoding = "async";
-        i.src = m.poster_url;
-      }
-    });
-  }, [heroMovies]);
 
   const goTo = useCallback((index: number) => {
     setActiveIndex(index);
@@ -93,12 +79,10 @@ export function HeroSection({
           }}
         >
           <img
-            src={
-              currentMovie.backdrop_url ||
-              currentMovie.poster_url ||
-              "/placeholder.svg"
-            }
+            src={tmdbImageUrl(currentMovie.backdrop_url || currentMovie.poster_url || "/placeholder.svg", "backdrop")}
             alt={currentMovie.title}
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-[120%] object-cover object-top brightness-95 contrast-105"
           />
         </motion.div>
@@ -285,11 +269,7 @@ export function HeroSection({
               transition={{ delay: 0.3 + i * 0.06 }}
               whileHover={{ scale: i === activeIndex ? 1.1 : 1.05 }}
             >
-              <img
-                src={m.poster_url || "/placeholder.svg"}
-                alt={m.title}
-                className="w-full h-[120%] object-cover object-top brightness-95 contrast-105"
-              />
+              <InteractivePoster src={m.poster_url || "/placeholder.svg"} alt={m.title} className="w-full h-[120%] object-cover object-top brightness-95 contrast-105" />
               {i === activeIndex && (
                 <motion.div
                   className="absolute inset-0 border-2 border-primary rounded-lg"

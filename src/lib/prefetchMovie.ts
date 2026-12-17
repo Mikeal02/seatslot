@@ -15,17 +15,8 @@ export function prefetchMovie(
   if (!id || cache.has(id)) return;
   cache.add(id);
 
-  // Preload backdrop (largest paint) + poster
-  if (backdropUrl) {
-    const img = new Image();
-    img.decoding = "async";
-    img.src = backdropUrl;
-  }
-  if (posterUrl) {
-    const img = new Image();
-    img.decoding = "async";
-    img.src = posterUrl;
-  }
+  // Poster elements load their right-sized variants on demand. Avoid fetching
+  // full-size artwork just because a pointer passed over a card.
 
   // Warm Supabase row cache (fire-and-forget)
   try {

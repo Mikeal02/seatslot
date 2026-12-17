@@ -1,3 +1,4 @@
+import { InteractivePoster } from "@/components/movies/InteractivePoster";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { RotateCcw, Clock, MapPin, ChevronRight } from "lucide-react";
@@ -122,11 +123,7 @@ export function QuickRebook() {
           <Link key={item.id} to={`/movie/${item.movie.id}`}>
             <Card className="overflow-hidden group hover:border-primary/50 transition-all duration-300 h-full">
               <div className="relative aspect-video overflow-hidden">
-                <img
-                  src={item.movie.poster_url || "/placeholder.svg"}
-                  alt={item.movie.title}
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
+                <InteractivePoster src={item.movie.poster_url || "/placeholder.svg"} alt={item.movie.title} className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
                 <Badge className="absolute bottom-2 left-2 cinema-gradient text-xs">
                   Rebook

@@ -1,3 +1,5 @@
+import { InteractivePoster } from "@/components/movies/InteractivePoster";
+import { tmdbImageUrl } from "@/lib/tmdbImage";
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
 import { MouseEvent, useEffect, useMemo, useState } from 'react';
@@ -101,7 +103,7 @@ export function BentoShowcase({ featured, movies }: BentoShowcaseProps) {
           {heroImage && (
             <motion.img
               key={heroImage}
-              src={heroImage}
+              src={tmdbImageUrl(heroImage, "backdrop")}
               alt={`${active.title} backdrop`}
               initial={{ opacity: 0, scale: 1.1 }}
               animate={{ opacity: 0.62, scale: 1.02 }}
@@ -110,6 +112,7 @@ export function BentoShowcase({ featured, movies }: BentoShowcaseProps) {
               style={{ x: imgX, y: imgY, top: '-3%', left: '-3%' }}
               className="absolute h-[106%] w-[106%] object-cover object-center"
               loading="eager"
+              fetchPriority="high"
               decoding="async"
             />
           )}
@@ -165,13 +168,7 @@ export function BentoShowcase({ featured, movies }: BentoShowcaseProps) {
               whileHover={{ y: -6 }}
               className="group/poster absolute right-10 top-8 z-[1] hidden aspect-[2/3] w-[190px] overflow-hidden rounded-2xl border border-foreground/10 shadow-lg shadow-black/30 md:block lg:right-14 lg:top-10 lg:w-[230px]"
             >
-              <img
-                src={active.poster_url}
-                alt={`${active.title} poster`}
-                className="h-full w-full object-cover brightness-110 contrast-105 transition-transform duration-700 group-hover/poster:scale-[1.05]"
-                loading="eager"
-                decoding="async"
-              />
+              <InteractivePoster src={active.poster_url} alt={`${active.title} poster`} loading="lazy" decoding="async" className="h-full w-full object-cover brightness-110 contrast-105 transition-transform duration-700 group-hover/poster:scale-[1.05]" />
               <div className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-foreground/10" />
               {active.rating ? (
                 <div className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-foreground/15 bg-background/70 px-2.5 py-1 text-[11px] font-bold text-accent backdrop-blur-md tabular">
@@ -343,7 +340,7 @@ export function BentoShowcase({ featured, movies }: BentoShowcaseProps) {
             <Link to={`/movie/${m.id}`} className="focus-ring block h-full">
               {(m.backdrop_url || m.poster_url) && (
                 <img
-                  src={m.backdrop_url || m.poster_url || ''}
+                  src={tmdbImageUrl(m.backdrop_url || m.poster_url || '', "backdrop")}
                   alt={m.title}
                   loading="lazy"
                   className="absolute inset-0 h-full w-full object-cover opacity-40 transition-all duration-[900ms] ease-out group-hover:scale-[1.07] group-hover:opacity-60"

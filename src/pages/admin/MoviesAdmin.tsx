@@ -1,3 +1,4 @@
+import { InteractivePoster } from "@/components/movies/InteractivePoster";
 import { useEffect, useState } from "react";
 import { Plus, Pencil, Trash2, Search, Download, Film } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -514,11 +515,7 @@ export default function MoviesAdmin() {
                       key={movie.tmdb_id}
                       className="bg-card border rounded-lg overflow-hidden"
                     >
-                      <img
-                        src={movie.poster_url || "/placeholder.svg"}
-                        alt={movie.title}
-                        className="w-full h-40 object-cover"
-                      />
+                      <InteractivePoster src={movie.poster_url || "/placeholder.svg"} alt={movie.title} className="w-full h-40 object-cover" />
                       <div className="p-3">
                         <h4 className="font-medium text-sm truncate">
                           {movie.title}
@@ -597,11 +594,7 @@ export default function MoviesAdmin() {
               <TableRow key={movie.id}>
                 <TableCell>
                   <div className="flex items-center gap-3">
-                    <img
-                      src={movie.poster_url || "/placeholder.svg"}
-                      alt={movie.title}
-                      className="w-12 h-18 object-cover rounded"
-                    />
+                    <InteractivePoster src={movie.poster_url || "/placeholder.svg"} alt={movie.title} className="w-12 h-18 object-cover rounded" />
                     <div>
                       <p className="font-medium">{movie.title}</p>
                       <p className="text-sm text-muted-foreground">

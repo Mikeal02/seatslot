@@ -1,3 +1,4 @@
+import { InteractivePoster } from "@/components/movies/InteractivePoster";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { format, parseISO, isPast } from "date-fns";
@@ -293,11 +294,7 @@ export default function MyBookings() {
                               <div className="flex flex-col sm:flex-row">
                                 {/* Poster */}
                                 <div className="relative sm:w-36 h-40 sm:h-auto overflow-hidden shrink-0">
-                                  <img
-                                    src={movie.poster_url || "/placeholder.svg"}
-                                    alt={movie.title}
-                                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                  />
+                                  <InteractivePoster src={movie.poster_url || "/placeholder.svg"} alt={movie.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                                   <div className="absolute inset-0 bg-gradient-to-r from-transparent to-card sm:block hidden" />
                                   <div className="absolute inset-0 bg-gradient-to-t from-card to-transparent sm:hidden" />
 

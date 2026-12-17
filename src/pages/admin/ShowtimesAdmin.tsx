@@ -1,3 +1,4 @@
+import { InteractivePoster } from "@/components/movies/InteractivePoster";
 import { useEffect, useState } from "react";
 import { Plus, Trash2, Calendar } from "lucide-react";
 import { format, parseISO } from "date-fns";
@@ -276,11 +277,7 @@ export default function ShowtimesAdmin() {
               <TableRow key={showtime.id}>
                 <TableCell>
                   <div className="flex items-center gap-3">
-                    <img
-                      src={showtime.movie?.poster_url || "/placeholder.svg"}
-                      alt={showtime.movie?.title}
-                      className="w-10 h-14 object-cover rounded"
-                    />
+                    <InteractivePoster src={showtime.movie?.poster_url || "/placeholder.svg"} alt={showtime.movie?.title} className="w-10 h-14 object-cover rounded" />
                     <span className="font-medium">{showtime.movie?.title}</span>
                   </div>
                 </TableCell>

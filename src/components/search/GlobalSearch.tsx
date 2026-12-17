@@ -1,3 +1,4 @@
+import { InteractivePoster } from "@/components/movies/InteractivePoster";
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -613,11 +614,7 @@ export function GlobalSearch({
                       </div>
                       <div className="w-9 h-[52px] rounded-md overflow-hidden bg-muted shrink-0 border border-border/20">
                         {m.poster_url ? (
-                          <img
-                            src={m.poster_url}
-                            alt={m.title}
-                            className="w-full h-full object-cover"
-                          />
+                          <InteractivePoster src={m.poster_url} alt={m.title} className="w-full h-full object-cover" />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center text-muted-foreground">
                             <Film className="h-3.5 w-3.5" />
@@ -717,11 +714,7 @@ export function GlobalSearch({
                         >
                           <div className="w-10 h-14 rounded-md overflow-hidden bg-muted shrink-0 border border-border/20">
                             {m.poster_url ? (
-                              <img
-                                src={m.poster_url}
-                                alt={m.title}
-                                className="w-full h-full object-cover"
-                              />
+                              <InteractivePoster src={m.poster_url} alt={m.title} className="w-full h-full object-cover" />
                             ) : (
                               <div className="w-full h-full flex items-center justify-center text-muted-foreground">
                                 <Film className="h-4 w-4" />

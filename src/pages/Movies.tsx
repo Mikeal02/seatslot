@@ -1,3 +1,4 @@
+import { InteractivePoster } from "@/components/movies/InteractivePoster";
 import { useEffect, useState, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -438,11 +439,7 @@ export default function Movies() {
                   className="relative group cursor-pointer"
                   onClick={() => importAndBookMovie(movie)}
                 >
-                  <img
-                    src={movie.poster_url || "/placeholder.svg"}
-                    alt={movie.title}
-                    className="w-full aspect-[2/3] object-cover rounded-lg opacity-70 group-hover:opacity-100 transition-opacity"
-                  />
+                  <InteractivePoster src={movie.poster_url || "/placeholder.svg"} alt={movie.title} className="w-full aspect-[2/3] object-cover rounded-lg opacity-70 group-hover:opacity-100 transition-opacity" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent rounded-lg flex flex-col justify-end p-2">
                     <p className="text-xs font-medium text-white line-clamp-2">
                       {movie.title}

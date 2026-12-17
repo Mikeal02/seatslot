@@ -1,3 +1,4 @@
+import { InteractivePoster } from "@/components/movies/InteractivePoster";
 import { format, parseISO } from "date-fns";
 import { motion } from "framer-motion";
 import {
@@ -83,11 +84,7 @@ export function BookingSummary({
         >
           <div className="w-11 sm:w-14 shrink-0">
             <div className="relative w-full" style={{ paddingBottom: "150%" }}>
-              <img
-                src={movie.poster_url || "/placeholder.svg"}
-                alt={movie.title}
-                className="absolute inset-0 w-full h-full object-cover rounded-lg shadow-md"
-              />
+              <InteractivePoster src={movie.poster_url || "/placeholder.svg"} alt={movie.title} className="absolute inset-0 w-full h-full object-cover rounded-lg shadow-md" />
             </div>
           </div>
           <div className="min-w-0 flex-1">

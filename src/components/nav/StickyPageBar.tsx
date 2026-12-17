@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
+import { InteractivePoster } from "@/components/movies/InteractivePoster";
 
 interface StickyPageBarProps {
   title: string;
@@ -50,16 +51,14 @@ export function StickyPageBar({
     };
   }, [threshold]);
 
-  const ImageEl = imageUrl ? (
+  const ImageEl = imageUrl ? imageShape === "avatar" ? (
     <img
       src={imageUrl}
       alt={imageAlt || title}
-      className={
-        imageShape === "avatar"
-          ? "h-9 w-9 rounded-full object-cover border border-border/40 shrink-0"
-          : "h-11 w-8 rounded-md object-cover border border-border/40 shrink-0"
-      }
+      className="h-9 w-9 rounded-full object-cover border border-border/40 shrink-0"
     />
+  ) : (
+    <InteractivePoster src={imageUrl} alt={imageAlt || `${title} poster`} className="h-11 w-8 shrink-0 rounded-md border border-border/40" />
   ) : null;
 
   return (

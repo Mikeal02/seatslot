@@ -1,3 +1,4 @@
+import { InteractivePoster } from "@/components/movies/InteractivePoster";
 import { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -488,11 +489,7 @@ export default function Profile() {
                               {/* Movie poster */}
                               {booking.showtime?.movie?.poster_url && (
                                 <div className="relative sm:w-28 h-32 sm:h-auto overflow-hidden shrink-0">
-                                  <img
-                                    src={booking.showtime.movie.poster_url}
-                                    alt={booking.showtime.movie.title}
-                                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                  />
+                                  <InteractivePoster src={booking.showtime.movie.poster_url} alt={booking.showtime.movie.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                                   <div className="absolute inset-0 bg-gradient-to-r from-transparent to-card sm:block hidden" />
                                   <div className="absolute inset-0 bg-gradient-to-t from-card to-transparent sm:hidden" />
                                 </div>

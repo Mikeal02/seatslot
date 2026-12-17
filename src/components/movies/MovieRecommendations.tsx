@@ -1,3 +1,4 @@
+import { InteractivePoster } from "@/components/movies/InteractivePoster";
 import { useEffect, useState, useMemo, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { Sparkles, ChevronRight, Star, Clock, ArrowRight } from "lucide-react";
@@ -192,12 +193,7 @@ export function MovieRecommendations({
               <Link to={`/movie/${movie.id}`}>
                 <Card className="overflow-hidden group hover:border-primary/30 transition-all duration-500 rounded-xl border-border/40 shadow-md hover:shadow-lg">
                   <div className="relative aspect-[2/3] overflow-hidden">
-                    <img
-                      src={movie.poster_url || "/placeholder.svg"}
-                      alt={movie.title}
-                      loading="lazy"
-                      className="w-full h-full object-cover brightness-105 contrast-105 transition-transform duration-700 group-hover:scale-105"
-                    />
+                    <InteractivePoster src={movie.poster_url || "/placeholder.svg"} alt={movie.title} loading="lazy" className="w-full h-full object-cover brightness-105 contrast-105 transition-transform duration-700 group-hover:scale-105" />
                     <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent opacity-50" />
                     <div className="absolute inset-0 bg-gradient-to-t from-card via-card/40 to-transparent opacity-0 group-hover:opacity-60 transition-opacity duration-500" />
 
