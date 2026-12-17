@@ -1,3 +1,4 @@
+
 import {
   createContext,
   useCallback,
@@ -8,9 +9,10 @@ import {
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Scan, X } from "lucide-react";
-import { tmdbImageUrl, tmdbOriginalImageUrl, tmdbPosterSrcSet } from "@/lib/tmdbImage";
+import { tmdbImageUrl, tmdbOriginalImageUrl } from "@/lib/tmdbImage";
 
 type PosterState = { src: string; alt: string } | null;
+
 const PosterViewerContext = createContext<(poster: PosterState) => void>(
   () => {},
 );
@@ -25,12 +27,15 @@ export function PosterViewerProvider({
 
   useEffect(() => {
     if (!poster) return;
+
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") close();
     };
+
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKeyDown);
+
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKeyDown);
@@ -40,6 +45,7 @@ export function PosterViewerProvider({
   return (
     <PosterViewerContext.Provider value={setPoster}>
       {children}
+
       {typeof document !== "undefined" &&
         createPortal(
           <AnimatePresence>
@@ -52,11 +58,7 @@ export function PosterViewerProvider({
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.2 }}
                 onMouseDown={(event) => {
-                  if (event.target === event.currentTarget) close();
-                }}
-                onTouchStart={(event) => {
                   if (event.target === event.currentTarget) close();
                 }}
               >
@@ -64,22 +66,18 @@ export function PosterViewerProvider({
                   type="button"
                   onClick={close}
                   aria-label="Close poster viewer"
-                  className="absolute right-4 top-4 z-10 rounded-full border border-white/20 bg-black/50 p-3 text-white transition hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:right-7 sm:top-7"
+                  className="absolute right-4 top-4 z-10 rounded-full bg-black/50 p-3 text-white hover:bg-white/15 sm:right-7 sm:top-7"
                 >
-                  <X className="h-5 w-5" />
+                  <X className="h-6 w-6" />
                 </button>
+
                 <motion.img
                   src={poster.src}
                   alt={poster.alt}
-                  role="img"
-                  aria-modal="true"
                   className="max-h-[calc(100dvh-2rem)] max-w-[calc(100vw-2rem)] rounded-lg object-contain shadow-2xl sm:max-h-[calc(100dvh-4rem)] sm:max-w-[calc(100vw-4rem)]"
-                  initial={{ opacity: 0, scale: 0.94, y: 12 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  initial={{ opacity: 0, scale: 0.94 }}
+                  animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.24, ease: "easeOut" }}
-                  onMouseDown={(event) => event.stopPropagation()}
-                  onTouchStart={(event) => event.stopPropagation()}
                 />
               </motion.div>
             )}
@@ -90,11 +88,11 @@ export function PosterViewerProvider({
   );
 }
 
-interface InteractivePosterProps extends React.ImgHTMLAttributes<HTMLImageElement> {
+interface InteractivePosterProps
+  extends React.ImgHTMLAttributes<HTMLImageElement> {
   highQualitySrc?: string | null;
 }
 
-/** Poster-only image trigger. Viewer clicks still bubble to any existing card or link action. */
 export function InteractivePoster({
   src,
   alt = "Movie poster",
@@ -104,19 +102,17 @@ export function InteractivePoster({
   ...imageProps
 }: InteractivePosterProps) {
   const openViewer = useContext(PosterViewerContext);
-  const compactWidth =
-    /\bw-10\b/.test(className) ? "40px" :
-    /\bw-12\b/.test(className) ? "48px" :
-    /\bw-14\b/.test(className) ? "56px" :
-    /\bw-16\b/.test(className) ? "64px" :
-    /\bw-28\b/.test(className) ? "112px" :
-    /\bw-32\b/.test(className) ? "128px" :
-    /\bw-36\b/.test(className) ? "144px" :
-    /\bw-52\b/.test(className) ? "208px" : undefined;
+
+  const imageSrc = src ? tmdbImageUrl(src) : undefined;
+
   const open = (event: React.MouseEvent<HTMLButtonElement>) => {
     if (src) {
-      openViewer({ src: highQualitySrc || tmdbOriginalImageUrl(src), alt });
+      openViewer({
+        src: highQualitySrc || tmdbOriginalImageUrl(src),
+        alt,
+      });
     }
+
     onClick?.(event as unknown as React.MouseEvent<HTMLImageElement>);
   };
 
@@ -127,18 +123,26 @@ export function InteractivePoster({
       title="View poster"
       onClick={open}
       onKeyDown={(event) => event.stopPropagation()}
-      className={`poster-trigger group/poster relative block overflow-hidden border-0 bg-transparent p-0 text-left align-middle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background ${className}`}
+      className={`poster-trigger group/poster relative block overflow-hidden border-0 bg-transparent p-0 text-left align-middle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${className}`}
     >
       <img
         {...imageProps}
-        src={tmdbImageUrl(src)}
-        srcSet={imageProps.srcSet || tmdbPosterSrcSet(src)}
-        sizes={imageProps.sizes || compactWidth || "(max-width: 640px) 45vw, (max-width: 1024px) 24vw, 200px"}
+        src={imageSrc}
+        alt={alt}
         loading={imageProps.loading || "lazy"}
         decoding={imageProps.decoding || "async"}
-        alt={alt}
-        className={`${className} h-full w-full object-cover transition-transform duration-500 ease-out group-hover/poster:scale-[1.04]`}
+        className="block h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover/poster:scale-[1.04]"
+        onError={(event) => {
+          imageProps.onError?.(event);
+
+          console.error("Movie poster failed to load:", {
+            originalSrc: src,
+            resolvedSrc: imageSrc,
+            movie: alt,
+          });
+        }}
       />
+
       <span
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/0 opacity-0 transition-all duration-300 group-hover/poster:bg-black/30 group-hover/poster:opacity-100 group-focus-visible/poster:bg-black/30 group-focus-visible/poster:opacity-100"

@@ -113,11 +113,16 @@ export function MovieCard({ movie, index = 0 }: MovieCardProps) {
       className="cursor-pointer"
     >
       <Card className="group relative flex h-full flex-col overflow-hidden rounded-[1.25rem] border-border/20 bg-card p-0 transition-all duration-500 tile-elite tile-elite-lift">
-        <div
-          className="relative w-full overflow-hidden"
-          style={{ paddingBottom: "150%" }}
-        >
-          <InteractivePoster src={movie.poster_url || "/placeholder.svg"} alt={`${movie.title} movie poster`} loading="lazy" className="absolute inset-0 w-full h-full object-cover brightness-105 contrast-105 transition-transform duration-700 ease-out group-hover:scale-110" />
+       <div
+  className="relative w-full overflow-hidden"
+  style={{ aspectRatio: "2 / 3" }}
+>
+  <InteractivePoster
+    src={movie.poster_url || "/placeholder.svg"}
+    alt={`${movie.title} movie poster`}
+    loading="lazy"
+    className="absolute inset-0 h-full w-full"
+  />
 
           {/* Holographic glare on hover
           {isHovered && (

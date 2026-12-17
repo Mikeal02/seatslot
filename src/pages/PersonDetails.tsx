@@ -661,10 +661,10 @@ export default function PersonDetails() {
                         ease: "easeOut",
                       }}
                     />
-                    <span className="text-[9px] text-muted-foreground font-medium">
+                    <span className="text-xs text-muted-foreground font-medium">
                       {decade}
                     </span>
-                    <span className="text-[10px] font-bold">{count}</span>
+                    <span className="text-base font-bold">{count}</span>
                   </div>
                 ))}
               </div>
@@ -724,7 +724,9 @@ export default function PersonDetails() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: i * 0.05 }}
                   >
-                    <FilmCard film={film} type="cast" />
+                  <Link to={`/movie/${film.tmdb_id}`}>
+  <FilmCard film={film} type="cast" />
+</Link>
                   </motion.div>
                 ))}
               </div>
@@ -740,7 +742,9 @@ export default function PersonDetails() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: Math.min(i * 0.02, 0.5) }}
                   >
-                    <FilmCard film={film} type="cast" />
+                  <Link to={`/movie/${film.tmdb_id}`}>
+  <FilmCard film={film} type="cast" />
+</Link>
                   </motion.div>
                 ))}
               </div>
